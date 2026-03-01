@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Анекдот-Хаб</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #121212; color: white; padding-top: 50px; }
+        .container { background: #1e1e1e; padding: 30px; border-radius: 20px; display: inline-block; width: 80%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; }
+        .filters { margin-bottom: 20px; }
+        button { padding: 8px 15px; margin: 5px; cursor: pointer; border-radius: 8px; border: none; background: #333; color: #bbb; transition: 0.3s; }
+        button:hover { background: #555; color: white; }
+        button.active { background: #007bff; color: white; box-shadow: 0 0 15px #007bff; }
+        #joke-display { font-size: 1.2rem; min-height: 80px; margin: 20px 0; font-style: italic; color: #eee; }
+        .main-btn { background: #28a745; color: white; font-weight: bold; padding: 12px 25px; font-size: 1.1rem; }
+        .main-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🤣 Анекдоты по масти</h1>
+        
+        <div class="filters">
+            <button onclick="setFilter('все')" id="btn-все" class="active">Все подряд</button>
+            <button onclick="setFilter('вовочка')" id="btn-вовочка">Про Вовочку</button>
+            <button onclick="setFilter('it')" id="btn-it">Про IT</button>
+            <button onclick="setFilter('жиза')" id="btn-жиза">Чисто жиза</button>
+        </div>
+
+        <div id="joke-display">Выбери фильтр и жми кнопку!</div>
+        
+        <button class="main-btn" onclick="showJoke()">Выдать прикол</button>
+    </div>
+
+    <script>
+        // База данных анекдотов
+        const database = [
+            { text: "Учительница: 'Вовочка, назови два местоимения'. Вовочка: 'Кто? Я?!'", cat: "вовочка" },
+            { text: "Идет урок. Вовочка тянет руку: 'Марья Ивановна, а правда, что вы вчера в клубе танцевали?'", cat: "вовочка" },
+            { text: "— Почему программисты не любят природу? — Там слишком много багов.", cat: "it" },
+            { text: "Программист — это человек, который исправляет ошибку, о которой вы не знали, способом, который вы не понимаете.", cat: "it" },
+            { text: "Встал в 7 утра, чтобы всё успеть. В итоге в 7:05 уже всё — устал.", cat: "жиза" },
+            { text: "Мой план на день: 1. Поесть. 2. Расстроиться. 3. Поспать.", cat: "жиза" }
+        ];
+
+        let currentFilter = 'все';
+
+        function setFilter(category) {
+            currentFilter = category;
+            // Снимаем активный класс со всех кнопок и вешаем на нужную
+            document.querySelectorAll('.filters button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + category).classList.add('active');
+        }
+
+        function showJoke() {
+            // Фильтруем массив
+            const filteredJokes = currentFilter === 'все' 
+                ? database 
+                : database.filter(j => j.cat === currentFilter);
+            
+            // Выбираем рандомный из отфильтрованных
+            const randomJoke = filteredJokes[Math.floor(Math.random() * filteredJokes.length)];
+            document.getElementById('joke-display').innerText = randomJoke.text;
+        }
+    </script>
+</body>
+</html>
